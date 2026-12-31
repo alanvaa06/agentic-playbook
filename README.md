@@ -1,6 +1,25 @@
+<div align="center">
+
 # Agentic Playbook
 
 **A standalone, plugin-distributable knowledge base of role-based AI agents, framework skills, and engineering process discipline — for building robust full-stack and AI-powered applications.**
+
+![Plugin](https://img.shields.io/badge/plugin-v0.1.0-6f42c1)
+![Format](https://img.shields.io/badge/format-plain%20Markdown-000000?logo=markdown&logoColor=white)
+![Runtime deps](https://img.shields.io/badge/runtime%20deps-none-brightgreen)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757?logo=anthropic&logoColor=white)
+![Cursor](https://img.shields.io/badge/Cursor-rules%20%2B%20symlinks-111111)
+![Process skills](https://img.shields.io/badge/process%20skills-obra%2Fsuperpowers%20(MIT)-0a66c2)
+
+[Quick start](#quick-start) · [Architecture](#architecture) · [Lifecycle](#process-skills-the-lifecycle) · [How layers compose](#how-the-layers-compose) · [Self-correction](#the-self-correction-loop) · [Contributing](#contributing) · [Credits](#credits--license)
+
+| 10 | 13 | 4 | 10 |
+|:---:|:---:|:---:|:---:|
+| role agents | process skills | slash commands | guardrail rules |
+
+</div>
+
+---
 
 Two halves of the same problem in one repo:
 
@@ -121,6 +140,16 @@ Always-on standards under `resources/rules/`. When an editor with rule support r
 
 ## How the Layers Compose
 
+```mermaid
+flowchart LR
+    A["PRD / PEAS<br/>(what to build)"] --> B["fullstack_architect<br/>brainstorming → writing-plans"]
+    B -->|"AI subsystem?"| C["agentic_ai_architect<br/>RAG · multi-agent · multimodal"]
+    B --> D["Role agents<br/>backend · frontend · database<br/>devops · qa · security · payment"]
+    C --> D
+    D -->|"TDD + verification"| E["requesting-code-review<br/>+ llm_judge rubric"]
+    E --> F["finishing-a-development-branch"]
+```
+
 1. A **PRD** or **PEAS Agent Design Document** captures *what* to build (`skills/shared/product/`).
 2. `fullstack_architect` runs `brainstorming` → `writing-plans` and produces a delegation map.
 3. If an AI subsystem is involved, `agentic_ai_architect` picks the pattern (RAG, multi-agent, multimodal) and loads its colocated skills.
@@ -230,8 +259,16 @@ Full guide: **[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)**
 
 ---
 
-## License
+## Credits & license
 
-MIT. See [LICENSE](LICENSE).
+The plugin manifest ([`.claude-plugin/plugin.json`](.claude-plugin/plugin.json)) declares the MIT license.
 
 Process skills under `skills/shared/process/` are adapted from [obra/superpowers](https://github.com/obra/superpowers) (also MIT) — full attribution and upstream commit SHA in [docs/process/CREDITS.md](docs/process/CREDITS.md).
+
+---
+
+<div align="center">
+
+**Author:** Alan Vazquez, CFA ([@alanvaa06](https://github.com/alanvaa06))
+
+</div>
